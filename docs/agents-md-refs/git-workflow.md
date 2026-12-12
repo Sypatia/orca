@@ -14,13 +14,9 @@ Orca runs the user's Git binary on native, WSL, and SSH hosts, which may all hav
 
 Source-control and review changes must consider GitLab and other supported git providers, not only GitHub. Keep provider-specific behavior behind explicit checks, and avoid GitHub-only naming for generic review concepts.
 
-## GitHub CLI Usage
+## Upstream pull requests
 
-Be mindful of the user's `gh` CLI API rate limit — batch requests where possible and avoid unnecessary calls. All code, commands, and scripts must be compatible with macOS, Linux, and Windows.
-
-## Merging Pull Requests
-
-Before merging, verify that the required checks and aggregate gate in the full PR workflow have pass.
+Check required jobs and the aggregate gate before merging. The following retry procedure applies to upstream `stablyai/orca`. Actions remain paused on the Sypatia fork.
 
 ## Retrying GitHub Actions
 
