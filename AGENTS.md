@@ -1,4 +1,4 @@
-## Sypatia Fork Owner Policy
+# Sypatia fork
 
 - Run CI locally before pushing any Sypatia-owned branch; use [docs/local-ci.md](docs/local-ci.md).
 - GitHub Actions remain paused for CI. Preserve the inherited workflow files and release-workflow calls to CI helpers; do not enable, dispatch or reactivate Actions.
@@ -15,15 +15,9 @@
 
 If selection fans out excessively, use scoped checks and report limits. Use the PR base (default `origin/main`; `ORCA_CODE_QUALITY_BASE=<ref>` for stacks). `--base=HEAD` and dirty-only checks provide incremental evidence only.
 
-# Don't Poll the CI
+# Test selection
 
-Use `gh run watch <run-id> --compact --exit-status` or `gh pr checks --watch` to prevent token waste
-
-# Repo Rules
-
-- Ensure main is always releasable
-- Never break the CI. If it's broken, merge fixes.
-- **Do not add tests by default.** Low-value tests cost more than they catch. Add one only when it fails if your change is reverted, hardcodes its expected values (never computed by production code, locale files, or mocks), and runs at the single layer that owns the behavior. Never test copy/translations, CSS classes, constants, third-party libraries, private state, timing, or work counts. If you touch a test like that, delete it instead of updating it. If not convinced see [anti-patterns](./docs/agents-md-refs/test-antipatterns.md).
+Follow [Orca’s test criteria](docs/agents-md-refs/test-antipatterns.md). Add tests only for a regression at the owning layer. Remove tests matching the exclusion list when touched.
 
 # Design System
 
@@ -38,35 +32,10 @@ All UI work — layout, color, typography, spacing, component selection, UX beha
 - Use the `$electron` skill and Playwright CDP for rendered Orca UI checks. Do not use computer-use for Orca UI validation.
 - Screenshot presentational components without Electron: `pnpm fixtures:shot <id>` ([fixtures](docs/agents-md-refs/component-fixtures.md)).
 
-# Code Style
+# Supported environments
 
-## Reuse Before Reimplementing
+Support local and remote hosts, mobile, Git and folder workspaces. On macOS, Linux and Windows use runtime guards, platform shortcuts, paths and process wrappers. See [cross-platform support](docs/agents-md-refs/cross-platform-support.md) for process, shell, shortcut and native module changes.
 
-Before writing new logic at any scale extend or generalize it instead of building a parallel version.
+# Git and reviews
 
-## Avoid Comments
-
-- Only use when code does not describe
-- BE CONCISE. 1 LINE if possible (why not how)
-
-## File and Module Naming
-
-Never use vague names like `helpers`, `utils`, `common`, `misc`, or `shared-stuff` for files, folders, or modules. They carry zero info and tend to become dumping grounds. Name files after what they _actually_ contain — prefer the concrete domain concept (e.g. `tab-group-state.ts`, `terminal-orphan-cleanup.ts`) over the generic role (`tabs-helpers.ts`, `terminal-utils.ts`). If you find yourself reaching for `helpers`, the file probably has more than one responsibility and should be split, or there's a better name hiding in the code that describes what the functions operate on.
-
-# First Class Citizens
-
-Every change must consider these areas:
-
-1. Cross-Platform Support (mac/linux/windows)
-   - Guard platform-specific behavior at runtime; use platform-aware shortcuts, paths, and existing process wrappers. Before changing platform-specific code, processes, shells, shortcuts, paths, or native modules, read [`docs/agents-md-refs/cross-platform-support.md`](./docs/agents-md-refs/cross-platform-support.md).
-2. Remote hosts
-   - Features should work locally and on remote hosts
-3. Mobile
-4. Folder Workspaces
-   - Don't assume every workspace is a git worktree.
-
-# Footguns
-
-## Git / GitHub
-
-If changing code around `git`, `gh`, source-control, or review behavior read [`docs/agents-md-refs/git-workflow.md`](./docs/agents-md-refs/git-workflow.md).
+For `git`, `gh`, source control and review behavior, see [`docs/agents-md-refs/git-workflow.md`](./docs/agents-md-refs/git-workflow.md).
